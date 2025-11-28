@@ -1,0 +1,351 @@
+{% extends 'base.html' %}
+
+{% block title %}Loyihalar - Uchkurgan Robotics{% endblock %}
+
+{% block content %}
+<style>
+    /* Hero Section */
+    .projects-hero {
+        text-align: center;
+        padding: 3rem 0;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .projects-hero h1 {
+        font-size: 3rem;
+        color: #10b981;
+        margin-bottom: 1rem;
+    }
+
+    .projects-hero p {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    /* Filter Buttons */
+    .filter-section {
+        text-align: center;
+        margin: 2rem 0 3rem;
+    }
+
+    .filter-btn {
+        background: white;
+        border: 2px solid #10b981;
+        color: #10b981;
+        padding: 0.7rem 1.5rem;
+        margin: 0.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #10b981;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .project-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease-out backwards;
+        cursor: pointer;
+    }
+
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.2s; }
+    .project-card:nth-child(3) { animation-delay: 0.3s; }
+    .project-card:nth-child(4) { animation-delay: 0.4s; }
+    .project-card:nth-child(5) { animation-delay: 0.5s; }
+    .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+    }
+
+    .project-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .project-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #10b981;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .project-content {
+        padding: 1.5rem;
+    }
+
+    .project-content h3 {
+        color: #333;
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .project-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .tag {
+        background: #f0fdf4;
+        color: #10b981;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .project-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .project-author {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .project-link {
+        color: #10b981;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: all 0.3s ease;
+    }
+
+    .project-link:hover {
+        gap: 0.6rem;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        padding: 3rem;
+        border-radius: 15px;
+        margin: 4rem 0;
+        text-align: center;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .stat-item {
+        padding: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        color: #10b981;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .projects-hero h1 {
+            font-size: 2rem;
+        }
+
+        .projects-hero p {
+            font-size: 1rem;
+        }
+
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-btn {
+            font-size: 0.9rem;
+            padding: 0.6rem 1.2rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="projects-hero">
+    <h1>💼 Loyihalarimiz</h1>
+    <p>O'quvchilarimiz tomonidan yaratilgan innovatsion va ilhomlantiruvchi loyihalar. Har bir loyiha - bu yangi bilim va tajriba.</p>
+</div>
+
+<!-- Filter Section -->
+<div class="filter-section">
+    <button class="filter-btn active" onclick="filterProjects('all')">📋 Barchasi</button>
+    <button class="filter-btn" onclick="filterProjects('robotics')">🤖 Robotika</button>
+    <button class="filter-btn" onclick="filterProjects('ai')">🧠 AI</button>
+    <button class="filter-btn" onclick="filterProjects('iot')">🌐 IoT</button>
+    <button class="filter-btn" onclick="filterProjects('web')">💻 Web</button>
+</div>
+
+<!-- Projects Grid -->
+<div class="projects-grid">
+    <!-- Project 1 -->
+    <div class="project-card" data-category="robotics">
+        <div class="project-image">
+            🌳
+            <span class="project-badge">Robototexnika</span>
+        </div>
+        <div class="project-content">
+            <h3>AgroTech</h3>
+            <p>SeedHouse loyihasini davomi hisoblanib, undurilgan urug'larni 48 soatda ko'chat holatiga yetkazuvchi loiha</p>
+            <div class="project-tags">
+                <span class="tag">Arduino</span>
+                <span class="tag">Sensor</span>
+                <span class="tag">Python</span>
+            </div>
+            <div class="project-footer">
+                <div class="project-author">
+                    👤 <span>Dilmurodova Nafisa</span>
+                </div>
+                <a href="{% url 'front:agrotech' %}" class="project-link">Batafsil →</a>
+            </div>
+        </div>
+    </div>
+    <!-- Project 3 -->
+    <div class="project-card" data-category="robotics">
+        <div class="project-image">
+            🪴
+            <span class="project-badge">Robototexnika</span>
+        </div>
+        <div class="project-content">
+            <h3>ClimaScence</h3>
+            <p>Iqlim o'zgarishini oldindan aniqlab beradigan loyha</p>
+            <div class="project-tags">
+                <span class="tag">Arduino</span>
+                <span class="tag">Python</span>
+            </div>
+            <div class="project-footer">
+                <div class="project-author">
+                    👤 <span>Dilmurodova Nafisa</span>
+                </div>
+                <a href="{% url 'front:climascence' %}" class="project-link">Batafsil →</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <h2 style="color: #10b981; font-size: 2rem; margin-bottom: 1rem;">📊 Loyihalar Statistikasi</h2>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Yaratilgan Loyihalar</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Faol O'quvchilar</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Mukofotlar</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Muvaffaqiyat Darajasi</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterProjects(category) {
+        const cards = document.querySelectorAll('.project-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // Update active button
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Filter cards
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+                card.style.animation = 'fadeInUp 0.5s ease-out';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+{% endblock %}

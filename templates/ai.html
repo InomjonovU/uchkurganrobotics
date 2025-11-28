@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+
+{% block title %}Sun'iy Intellekt - Uchkurgan Robotics{% endblock %}
+
+{% block content %}
+<style>
+    .chat-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .chat-avatar {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .chat-header-info h3 {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .chat-header-info p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    .chat-status {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        background: #4ade80;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    .chat-messages {
+        height: 500px;
+        overflow-y: auto;
+        padding: 2rem;
+        background: linear-gradient(to bottom, #f0fdf4, #ffffff);
+    }
+
+    .chat-messages::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 10px;
+    }
+
+    .message {
+        display: flex;
+        margin-bottom: 1.2rem;
+        animation: messageSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes messageSlide {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .message.user {
+        justify-content: flex-end;
+    }
+
+    .message-content {
+        max-width: 75%;
+        padding: 0.9rem 1.3rem;
+        line-height: 1.5;
+        white-space: pre-line;
+        font-size: 0.95rem;
+        position: relative;
+    }
+
+    .message.bot .message-content {
+        background: white;
+        color: #1f2937;
+        border-radius: 18px 18px 18px 4px;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+        border: 1px solid #e8f5e9;
+    }
+
+    .message.user .message-content {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-radius: 18px 18px 4px 18px;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+    }
+
+    .typing-indicator {
+        display: none;
+        padding: 1rem;
+        background: white;
+        border-radius: 18px 18px 18px 4px;
+        width: fit-content;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+        border: 1px solid #e8f5e9;
+        margin-left: 0.5rem;
+        animation: messageSlide 0.3s ease-out;
+    }
+
+    .typing-indicator.active {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .typing-dot {
+        width: 10px;
+        height: 10px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 50%;
+        animation: wave 1.2s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes wave {
+        0%, 60%, 100% {
+            transform: scale(1);
+            opacity: 0.7;
+        }
+        30% {
+            transform: scale(1.3);
+            opacity: 1;
+        }
+    }
+
+    .quick-suggestions {
+        padding: 1rem 2rem;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .suggestion-btn {
+        padding: 0.5rem 1rem;
+        background: #f0fdf4;
+        border: 1px solid #10b981;
+        color: #10b981;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .suggestion-btn:hover {
+        background: #10b981;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .chat-input-container {
+        padding: 1.5rem;
+        background: white;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .chat-input:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .send-button {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.3rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .send-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .send-button:active {
+        transform: scale(0.95);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .chat-container {
+            margin: 1rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            padding: 1rem;
+        }
+
+        .message-content {
+            max-width: 85%;
+        }
+    }
+</style>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+            <h3>AI Assistant</h3>
+            <p>Yordam berishga tayyorman</p>
+        </div>
+        <div class="chat-status">
+            <span class="status-dot"></span>
+            <span>Onlayn</span>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+            <div class="message-content">Assalomu alaykum! Sizga qanday yordam bera olaman? 😊</div>
+        </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+    </div>
+
+    <div class="chat-input-container">
+        <input
+            type="text"
+            class="chat-input"
+            id="chatInput"
+            placeholder="Xabar yozing..."
+            onkeypress="if(event.key==='Enter') sendMessage()"
+        >
+        <button class="send-button" onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+    const responses = {
+        'salom': 'Assalomu alaykum! Xush kelibsiz! 😊',
+        'hello': 'Hello! Sizga qanday yordam bera olaman?',
+        'manzil': '📍 Namangan, Uchkurgan\nUchuqorgon IM\n🕐 09:00 - 18:00\n\n📱 @uchkurganrobot_bot',
+        'telefon': '📞 +998 (90) 123-45-67\n📱 @uchkurganrobot_bot',
+        'bot': '📱 Telegram botimiz: @uchkurganrobot_bot\n\nBotda to\'liq ma\'lumot olishingiz mumkin!',
+        'seedhouse': 'SeedHouse - urug\'larni 24 soatda undirish tizimi!\n\n✅ 95% undiruv darajasi\n✅ 3x tezroq jarayon\n✅ AI monitoring\n✅ 60% suv tejash\n\nBatafsil: @uchkurganrobot_bot',
+        'agrotech': 'AgroTech - qishloq xo\'jaligida innovatsiya!\n\n🌱 48 soatda urug\' undirish\n🌡️ Avtomatik harorat nazorati\n💧 Optimal namlik boshqaruvi\n🤖 AI texnologiyasi\n\nBatafsil: @uchkurganrobot_bot',
+        'climasence': 'Climascence - ob-havo monitoring tizimi!\n\n🌡️ Real-time harorat\n💧 Namlik o\'lchash\n🌤️ Ob-havo prognozi\n📊 Tarixiy ma\'lumotlar\n\nBatafsil: @uchkurganrobot_bot',
+        'ekologiya': 'Ekologiya loyihalarimiz:\n\n🌍 Iqlim monitoringi\n♻️ Aqlli chiqindi saralash\n🌿 Yashil texnologiyalar\n💡 Energiya tejash\n\nBatafsil: @uchkurganrobot_bot',
+        'klub': 'Robotika klubi:\n\n👥 Haftalik uchrashuvlar\n🏆 Musobaqalar\n🎓 Bepul master-klasslar\n🤝 Jamoa ishi\n\nQo\'shilish: @uchkurganrobot_bot',
+        'robotika': 'Robotika kursi:\n✅ Arduino\n✅ Sensorlar\n✅ IoT\n✅ Loyihalar\n\nBatafsil: @uchkurganrobot_bot',
+        'dasturlash': 'Dasturlash kurslari:\n✅ Python\n✅ JavaScript\n✅ Web Development\n✅ Mobile Apps\n\nBatafsil: @uchkurganrobot_bot',
+        'ai': 'Sun\'iy Intellekt kursi:\n✅ Machine Learning\n✅ Neural Networks\n✅ Computer Vision\n✅ Amaliy loyihalar\n\nBatafsil: @uchkurganrobot_bot',
+        'loyiha': 'Bizning loyihalar:\n\n🌱 AgroTech - urug\' undirish\n🌍 Climascence - iqlim monitoring\n🤖 Smart Robot - aqlli robot\n♻️ EcoSort - chiqindi saralash\n\nBatafsil: @uchkurganrobot_bot',
+        'musobaqa': 'Musobaqalarimiz:\n\n🏆 Robotika olimpiadalari\n💻 Hackathon\n🎮 Oyinlar yaratish\n🌍 Ekologik loyihalar\n\nBatafsil: @uchkurganrobot_bot',
+        'rahmat': 'Arzimaydi! Boshqa savollaringiz bo\'lsa, so\'rang! 😊',
+        'xayr': 'Xayr! Muvaffaqiyatlar tilaymiz! 🚀',
+        'default': 'Kechirasiz, bu savolingizga javob berolmayman.\n\nTo\'liq ma\'lumot uchun:\n📱 @uchkurganrobot_bot'
+    };
+
+    function addMessage(text, isUser = false) {
+        const container = document.getElementById('chatMessages');
+        const msg = document.createElement('div');
+        msg.className = `message ${isUser ? 'user' : 'bot'}`;
+        msg.innerHTML = `<div class="message-content">${text}</div>`;
+        container.appendChild(msg);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function getResponse(msg) {
+        const m = msg.toLowerCase();
+        for (const key in responses) {
+            if (m.includes(key)) return responses[key];
+        }
+        return responses['default'];
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        addMessage(msg, true);
+        input.value = '';
+
+        const indicator = document.getElementById('typingIndicator');
+        indicator.classList.add('active');
+
+        setTimeout(() => {
+            indicator.classList.remove('active');
+            addMessage(getResponse(msg), false);
+        }, 1000);
+    }
+
+    function sendQuick(text) {
+        addMessage(text, true);
+
+        const indicator = document.getElementById('typingIndicator');
+        indicator.classList.add('active');
+
+        setTimeout(() => {
+            indicator.classList.remove('active');
+            addMessage(getResponse(text), false);
+        }, 1000);
+    }
+</script>
+
+{% endblock %}

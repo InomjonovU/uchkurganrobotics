@@ -1,0 +1,448 @@
+{% extends 'base.html' %}
+
+{% block title %}Biz Haqimizda - Uchkurgan Robotics{% endblock %}
+
+{% block content %}
+<style>
+    /* Hero Section */
+    .about-hero {
+        text-align: center;
+        padding: 3rem 0;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        color: #10b981;
+        margin-bottom: 1rem;
+    }
+
+    .about-hero p {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    /* Mission Section */
+    .mission-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .mission-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .mission-card:nth-child(1) { animation-delay: 0.1s; }
+    .mission-card:nth-child(2) { animation-delay: 0.2s; }
+    .mission-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .mission-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .mission-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .mission-card h3 {
+        color: #10b981;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .mission-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* Team Section */
+    .team-section {
+        margin: 4rem 0;
+        text-align: center;
+    }
+
+    .team-section h2 {
+        font-size: 2.5rem;
+        color: #10b981;
+        margin-bottom: 3rem;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .team-member {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        animation: fadeIn 0.8s ease-out backwards;
+    }
+
+    .team-member:nth-child(1) { animation-delay: 0.1s; }
+    .team-member:nth-child(2) { animation-delay: 0.2s; }
+    .team-member:nth-child(3) { animation-delay: 0.3s; }
+    .team-member:nth-child(4) { animation-delay: 0.4s; }
+
+    .team-member:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+    }
+
+    .team-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #10b981, #059669);
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+    }
+
+    .team-member h3 {
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .team-role {
+        color: #10b981;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .team-member p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+        margin: 4rem 0;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .faq-section h2 {
+        font-size: 2.5rem;
+        color: #10b981;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .faq-item {
+        background: white;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .faq-item:nth-child(1) { animation-delay: 0.1s; }
+    .faq-item:nth-child(2) { animation-delay: 0.2s; }
+    .faq-item:nth-child(3) { animation-delay: 0.3s; }
+    .faq-item:nth-child(4) { animation-delay: 0.4s; }
+    .faq-item:nth-child(5) { animation-delay: 0.5s; }
+    .faq-item:nth-child(6) { animation-delay: 0.6s; }
+
+    .faq-item:hover {
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+    }
+
+    .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        transition: background 0.3s ease;
+    }
+
+    .faq-question:hover {
+        background: #f0fdf4;
+    }
+
+    .faq-question h3 {
+        color: #333;
+        font-size: 1.1rem;
+        margin: 0;
+        flex: 1;
+    }
+
+    .faq-icon {
+        font-size: 1.5rem;
+        color: #10b981;
+        transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        padding: 0 1.5rem;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+
+    .faq-answer p {
+        color: #666;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* Values Section */
+    .values-section {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        padding: 3rem;
+        border-radius: 15px;
+        margin: 3rem 0;
+    }
+
+    .values-section h2 {
+        font-size: 2.5rem;
+        color: #10b981;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+    }
+
+    .value-item {
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .value-item .icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .value-item h4 {
+        color: #10b981;
+        margin-bottom: 0.5rem;
+    }
+
+    .value-item p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+
+        .about-hero p {
+            font-size: 1rem;
+        }
+
+        .mission-section,
+        .team-grid,
+        .values-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="about-hero">
+    <h1>🤖 Biz Haqimizda</h1>
+    <p>Uchkurgan Robotics - bu yosh ixtirochilar klubi. Biz yoshlarni robotika, dasturlash va sun'iy intellekt sohasida tajribaga egamiz.</p>
+</div>
+
+<!-- Mission Section -->
+<div class="mission-section">
+    <div class="mission-card">
+        <div class="mission-icon">🎯</div>
+        <h3>Maqsadimiz</h3>
+        <p>Yoshlarni kelajak kasblari uchun tayyorlash va texnologiya sohasida yetakchi mutaxassislar bolish.</p>
+    </div>
+    <div class="mission-card">
+        <div class="mission-icon">💡</div>
+        <h3>G'oyamiz</h3>
+        <p>O'zbekistonda robotika va dasturlash bo'yicha kichik klublar tashkil qilish.</p>
+    </div>
+    <div class="mission-card">
+        <div class="mission-icon">🚀</div>
+        <h3>Strategiyamiz</h3>
+        <p>Amaliy bilimlar, zamonaviy uskunalar va tajribali mentorlar orqali o'quvchilarni real loyihalarda ishlatish.</p>
+    </div>
+</div>
+
+<!-- Values Section -->
+<div class="values-section">
+    <h2>Bizning Qadriyatlarimiz</h2>
+    <div class="values-grid">
+        <div class="value-item">
+            <div class="icon">✨</div>
+            <h4>Sifat</h4>
+            <p>Yuqori sifatli ta'lim va professional yondashuv</p>
+        </div>
+        <div class="value-item">
+            <div class="icon">🤝</div>
+            <h4>Hamkorlik</h4>
+            <p>Jamoaviy ish va o'zaro yordam</p>
+        </div>
+        <div class="value-item">
+            <div class="icon">🔬</div>
+            <h4>Innovatsiya</h4>
+            <p>Doimiy rivojlanish va yangi texnologiyalar</p>
+        </div>
+        <div class="value-item">
+            <div class="icon">🎓</div>
+            <h4>Ta'lim</h4>
+            <p>Har bir o'quvchiga individual yondashuv</p>
+        </div>
+    </div>
+</div>
+
+<!-- Team Section -->
+<div class="team-section">
+    <h2>👥 Bizning Jamoa</h2>
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="team-avatar">👨‍💻</div>
+            <h3>Sojida Kabulova</h3>
+            <p class="team-role">Asoschisi</p>
+            <p>Ko'p yillik tajribaga ega robotika va dasturlash bo'yicha mutaxassis.</p>
+        </div>
+        <div class="team-member">
+            <div class="team-avatar">👩‍🏫</div>
+            <h3>Dilmurodova Nafisa</h3>
+            <p class="team-role">Faol o'quvchi</p>
+            <p>SeedHouse ClimaSence va AgroTech loyhalari yaratuvchisi.</p>
+        </div>
+        <div class="team-member">
+            <div class="team-avatar">👨‍🔬</div>
+            <h3>Nabijanova Muazzam</h3>
+            <p class="team-role">Faol o'quvchi</p>
+            <p>ClimaSence loyhasi azosi</p>
+        </div>
+        <div class="team-member">
+            <div class="team-avatar">👩‍💼</div>
+            <h3>Mirzomiddinova Komila</h3>
+            <p class="team-role">Faol o'quvchi</p>
+            <p>AgroTech loyhasi azosi</p>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="faq-section">
+    <h2>❓ Ko'p So'raladigan Savollar</h2>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>ClimaSence nima?</h3>
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Iqlim o'zgarishini oldindan aniqlab beradigan loyha</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Odatda qaysi dasturlash tildan foydalanasiz?</h3>
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Arduino, Python</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>SeedHouse nima?</h3>
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>24 soat ichida avtomatlashtirilgan tizimda urug'ni undurib beruvchi loyha</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>AgroTech nima?</h3>
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>SeedHouse loyihasini davomi hisoblanib, undurilgan urug'larni 48 soatda ko'chat holatiga yetkazuvchi loiha</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleFaq(element) {
+        const faqItem = element.parentElement;
+        const allFaqItems = document.querySelectorAll('.faq-item');
+
+        // Close all other FAQ items
+        allFaqItems.forEach(item => {
+            if (item !== faqItem) {
+                item.classList.remove('active');
+            }
+        });
+
+        // Toggle current FAQ item
+        faqItem.classList.toggle('active');
+    }
+</script>
+
+{% endblock %}

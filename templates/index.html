@@ -1,0 +1,495 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh Sahifa - Uchkurgan Robotics{% endblock %}
+
+{% block content %}
+<style>
+    /* Hero Section with Carousel */
+    .hero {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+    }
+
+    .carousel {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .carousel-slide.active {
+        opacity: 1;
+    }
+
+    .carousel-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.8), rgba(5, 150, 105, 0.8));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .carousel-overlay h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .carousel-overlay p {
+        font-size: 1.3rem;
+        max-width: 600px;
+        animation: fadeInUp 1s ease-out 0.2s backwards;
+    }
+
+    .carousel-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .dot.active {
+        background: white;
+        width: 30px;
+        border-radius: 6px;
+    }
+
+    .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.3);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .carousel-nav:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .carousel-nav.prev {
+        left: 20px;
+    }
+
+    .carousel-nav.next {
+        right: 20px;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Features Section */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        animation: fadeIn 0.6s ease-out backwards;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .feature-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+        color: #10b981;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* About Section */
+    .about-section {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        padding: 3rem;
+        border-radius: 15px;
+        margin: 3rem 0;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .about-section h2 {
+        color: #10b981;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .about-text p {
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .about-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #10b981;
+        display: block;
+    }
+
+    .stat-label {
+        color: #666;
+        margin-top: 0.5rem;
+    }
+
+    /* Gallery Section */
+    .gallery {
+        margin: 3rem 0;
+    }
+
+    .gallery h2 {
+        color: #10b981;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        height: 250px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        color: white;
+        padding: 1rem;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-caption {
+        transform: translateY(0);
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #10b981, #059669);
+        padding: 3rem;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        margin: 3rem 0;
+    }
+
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: white;
+        color: #10b981;
+        padding: 1rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero {
+            height: 400px;
+        }
+
+        .carousel-overlay h1 {
+            font-size: 2rem;
+        }
+
+        .carousel-overlay p {
+            font-size: 1rem;
+        }
+
+        .about-content {
+            grid-template-columns: 1fr;
+        }
+
+        .carousel-nav {
+            padding: 0.5rem;
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<!-- Hero Carousel -->
+<div class="hero">
+    <div class="carousel">
+        <div class="carousel-slide active" style="background: linear-gradient(rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3)), url('https://api.infocom.uz/storage/uploads/2025-04/1746011652EdN4E4u83S6boTPH.jpeg') center/cover;">
+            <div class="carousel-overlay">
+                <h1>🤖 Uchkurgan Robotics</h1>
+                <p>Uchqo'rg'on tumani Ixtisoslashtirilga maktabi yosh ixtirochilar klubi</p>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200') center/cover;">
+            <div class="carousel-overlay">
+                <h1>💡 Innovatsiyalar Dunyosi</h1>
+                <p>Kelajak texnologiyalarini bugun o'rganing</p>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3)), url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200') center/cover;">
+            <div class="carousel-overlay">
+                <h1>🎓 Professional Ta'lim</h1>
+                <p>Tajribali ustozlar yordamida o'z startuplarimizni yaratamiz</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-nav prev" onclick="changeSlide(-1)">‹</button>
+    <button class="carousel-nav next" onclick="changeSlide(1)">›</button>
+    <div class="carousel-dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Robototexnika</h3>
+        <p>Arduino, Raspberry Pi va zamonaviy robotlar bilan ishlashni o'rganing. Amaliy loyihalar orqali bilimingizni mustahkamlang.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3>Dasturlash</h3>
+        <p>Python, C++, JavaScript va boshqa dasturlash tillarini professional darajada o'zlashtiring.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Sun'iy Intellekt</h3>
+        <p>Machine Learning va AI texnologiyalari bilan tanishing. Neural tarmoqlar va chuqur o'rganishni o'rganing.</p>
+    </div>
+</div>
+
+<!-- About Section -->
+<div class="about-section">
+    <h2>Biz Haqimizda</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>Uchkurgan Robotics - bu zamonaviy texnologiyalar va innovatsiyalar markazidir. Biz yoshlarni Robototexnika, dasturlash va sun'iy intellekt sohasida professional darajada tayyorlaymiz.</p>
+            <p>Bizning jamoamiz tajribali mentorlar va professional mutaxassislardan iborat bo'lib, har bir o'quvchiga individual yondashuv va amaliy bilimlar berishga harakat qilamiz.</p>
+            <p>Zamonaviy uskunalar, interaktiv darslar va real loyihalar ustida ishlash orqali o'quvchilarimiz kelajak kasbiga tayyor bo'lishadi.</p>
+        </div>
+        <div class="about-stats">
+            <div class="stat-card">
+                <span class="stat-number">50+</span>
+                <p class="stat-label">O'quvchilar</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5+</span>
+                <p class="stat-label">Loyihalar</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">2</span>
+                <p class="stat-label">O'qituvchi</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">3+</span>
+                <p class="stat-label">Yillik tajriba</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Section -->
+<div class="gallery">
+    <h2>📸 Bizning Jamoa</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://storage.kun.uz/source/6/XX6AzEyqniD4v9SPZZLQfk5qKSEnoxY0.jpg">
+            <div class="gallery-caption">
+                <p>Robototexnika darslari</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://www.aib.edu.au/wp-content/uploads/2019/03/form-submission-7464-teamworkisimportantintheworkplace.jpg" alt="Jamoa ishi">
+            <div class="gallery-caption">
+                <p>Jamoa bilan ishlash</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://img.freepik.com/free-vector/startup-development_1284-22687.jpg?semt=ais_hybrid&w=740&q=80" alt="Loyihalar">
+            <div class="gallery-caption">
+                <p>Amaliy loyihalar</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://img.freepik.com/premium-vector/competition-winners_773186-1424.jpg" alt="Musobaqalar">
+            <div class="gallery-caption">
+                <p>Robototexnika musobaqalari</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <h2>Biz bilan bog'laning!</h2>
+    <p>Robototexnika va dasturlash bo'yicha savollar uchun</p>
+    <a href="{% url 'front:contact' %}" class="cta-button">Bog'lanish</a>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        if (index >= slides.length) currentSlideIndex = 0;
+        if (index < 0) currentSlideIndex = slides.length - 1;
+
+        slides[currentSlideIndex].classList.add('active');
+        dots[currentSlideIndex].classList.add('active');
+    }
+
+    function changeSlide(direction) {
+        currentSlideIndex += direction;
+        showSlide(currentSlideIndex);
+    }
+
+    function currentSlide(index) {
+        currentSlideIndex = index;
+        showSlide(currentSlideIndex);
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(() => {
+        currentSlideIndex++;
+        showSlide(currentSlideIndex);
+    }, 5000);
+</script>
+
+{% endblock %}

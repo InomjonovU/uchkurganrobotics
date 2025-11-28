@@ -1,0 +1,572 @@
+{% extends 'base.html' %}
+
+{% block title %}AgroTech - Uchkurgan Robotics{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+        border-radius: 25px;
+        margin-bottom: 3rem;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero-section h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .hero-section p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        line-height: 1.8;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    /* Timeline */
+    .timeline-section {
+        margin: 4rem 0;
+    }
+
+    .timeline-section h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #10b981;
+        margin-bottom: 3rem;
+    }
+
+    .timeline {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #10b981, #059669);
+        border-radius: 2px;
+    }
+
+    .timeline-item {
+        display: flex;
+        margin-bottom: 3rem;
+        position: relative;
+        animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .timeline-item:nth-child(odd) {
+        flex-direction: row;
+    }
+
+    .timeline-item:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .timeline-content {
+        width: 45%;
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .timeline-icon {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 0 0 8px white;
+    }
+
+    .timeline-content h3 {
+        color: #10b981;
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+    }
+
+    .timeline-time {
+        color: #10b981;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        display: block;
+    }
+
+    .timeline-content p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* Process Grid */
+    .process-section {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        padding: 4rem 2rem;
+        border-radius: 25px;
+        margin: 3rem 0;
+    }
+
+    .process-section h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #10b981;
+        margin-bottom: 3rem;
+    }
+
+    .process-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .process-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .process-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .process-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .process-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .process-number {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0 auto 1rem;
+    }
+
+    .process-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .process-card h3 {
+        color: #10b981;
+        margin-bottom: 1rem;
+    }
+
+    .process-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* Results Section */
+    .results-section {
+        text-align: center;
+        margin: 4rem 0;
+    }
+
+    .results-section h2 {
+        font-size: 2.5rem;
+        color: #10b981;
+        margin-bottom: 3rem;
+    }
+
+    .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .result-box {
+        background: white;
+        padding: 2.5rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .result-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .result-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .result-value {
+        font-size: 2.5rem;
+        color: #10b981;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+
+    .result-label {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    /* Tech Details */
+    .tech-details {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        margin: 3rem 0;
+    }
+
+    .tech-details h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #10b981;
+        margin-bottom: 2rem;
+    }
+
+    .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .tech-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: #f0fdf4;
+        border-radius: 12px;
+        border-left: 4px solid #10b981;
+        transition: all 0.3s ease;
+    }
+
+    .tech-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 3px 15px rgba(16, 185, 129, 0.2);
+    }
+
+    .tech-item-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+
+    .tech-item-content h4 {
+        color: #10b981;
+        margin-bottom: 0.5rem;
+    }
+
+    .tech-item-content p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+
+        .timeline::before {
+            left: 30px;
+        }
+
+        .timeline-item {
+            flex-direction: row !important;
+        }
+
+        .timeline-content {
+            width: calc(100% - 80px);
+            margin-left: 80px;
+        }
+
+        .timeline-icon {
+            left: 30px;
+        }
+
+        .hero-stats {
+            gap: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="hero-section">
+    <span class="hero-badge">🌱 AgroTech Innovation</span>
+    <h1>AgroTech</h1>
+    <p>Zamonaviy texnologiya yordamida urug'larni 48 soat ichida undirish tizimi - qishloq xo'jaligida inqilob!</p>
+
+    <div class="hero-stats">
+        <div class="stat-item">
+            <span class="stat-number">48</span>
+            <span class="stat-label">Soat ichida</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">95%</span>
+            <span class="stat-label">Undiruv darajasi</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">3x</span>
+            <span class="stat-label">Tezroq</span>
+        </div>
+    </div>
+</div>
+
+<!-- Timeline -->
+<div class="timeline-section">
+    <h2>⏱️ 48 Soatlik Jarayon</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span class="timeline-time">0-6 soat</span>
+                <h3>Tayyorgarlik Bosqichi</h3>
+                <p>Urug'larni tozalash, saralash va optimal namlik darajasiga yetkazish. Sensor tizimi faollashadi.</p>
+            </div>
+            <div class="timeline-icon">🌱</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span class="timeline-time">6-24 soat</span>
+                <h3>Undirish Jarayoni</h3>
+                <p>Optimal harorat (22-25°C) va namlik (80-90%) sharoitlarida urug'larning undirishi boshlanadi.</p>
+            </div>
+            <div class="timeline-icon">💧</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span class="timeline-time">24-42 soat</span>
+                <h3>O'sish Bosqichi</h3>
+                <p>LED nurlar orqali fotosintez jarayoni kuchaytiriladi. AI tizimi o'sishni monitoringlaydi.</p>
+            </div>
+            <div class="timeline-icon">🌿</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span class="timeline-time">42-48 soat</span>
+                <h3>Tayyor Mahsulot</h3>
+                <p>To'liq undirilgan va ekishga tayyor ko'chatlar. Tizim avtomatik ravishda xabar beradi.</p>
+            </div>
+            <div class="timeline-icon">✅</div>
+        </div>
+    </div>
+</div>
+
+<!-- Process -->
+<div class="process-section">
+    <h2>🔬 Texnologik Jarayon</h2>
+    <div class="process-grid">
+        <div class="process-card">
+            <div class="process-number">1</div>
+            <div class="process-icon">🌡️</div>
+            <h3>Harorat Nazorati</h3>
+            <p>DHT22 sensori orqali doimiy harorat monitoringi va avtomatik nazorat tizimi</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">2</div>
+            <div class="process-icon">💦</div>
+            <h3>Namlik Boshqaruvi</h3>
+            <p>Ultrasonic atomizer yordamida optimal namlik darajasini ushlab turish</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">3</div>
+            <div class="process-icon">💡</div>
+            <h3>LED Yoritish</h3>
+            <p>Maxsus spektrli LED nurlar fotosintez jarayonini tezlashtiradi</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">4</div>
+            <div class="process-icon">🤖</div>
+            <h3>AI Monitoring</h3>
+            <p>Sun'iy intellekt o'sish jarayonini tahlil qiladi va prognoz beradi</p>
+        </div>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="results-section">
+    <h2>📊 Natijalar</h2>
+    <div class="results-grid">
+        <div class="result-box">
+            <div class="result-icon">⚡</div>
+            <div class="result-value">3x</div>
+            <div class="result-label">Tezroq undiruv</div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-icon">📈</div>
+            <div class="result-value">95%</div>
+            <div class="result-label">Undiruv foizi</div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-icon">💰</div>
+            <div class="result-value">40%</div>
+            <div class="result-label">Xarajat tejash</div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-icon">🌍</div>
+            <div class="result-value">60%</div>
+            <div class="result-label">Suv tejash</div>
+        </div>
+    </div>
+</div>
+
+<!-- Tech Details -->
+<div class="tech-details">
+    <h2>⚙️ Texnik Tafsilotlar</h2>
+    <div class="tech-grid">
+        <div class="tech-item">
+            <div class="tech-item-icon">🔧</div>
+            <div class="tech-item-content">
+                <h4>Mikrokontroller</h4>
+                <p>Arduino Mega 2560 - asosiy boshqaruv tizimi</p>
+            </div>
+        </div>
+
+        <div class="tech-item">
+            <div class="tech-item-icon">📡</div>
+            <div class="tech-item-icon">📡</div>
+            <div class="tech-item-content">
+                <h4>Sensorlar</h4>
+                <p>DHT22, Soil Moisture, Light Sensor</p>
+            </div>
+        </div>
+
+        <div class="tech-item">
+            <div class="tech-item-icon">💻</div>
+            <div class="tech-item-content">
+                <h4>Dasturiy Ta'minot</h4>
+                <p>Python, TensorFlow, Flask API</p>
+            </div>
+        </div>
+
+        <div class="tech-item">
+            <div class="tech-item-icon">☁️</div>
+            <div class="tech-item-content">
+                <h4>Cloud Platform</h4>
+                <p>AWS IoT Core, Real-time monitoring</p>
+            </div>
+        </div>
+
+        <div class="tech-item">
+            <div class="tech-item-icon">📱</div>
+            <div class="tech-item-content">
+                <h4>Mobil Ilova</h4>
+                <p>React Native, iOS va Android</p>
+            </div>
+        </div>
+
+        <div class="tech-item">
+            <div class="tech-item-icon">🎨</div>
+            <div class="tech-item-content">
+                <h4>Vizualizatsiya</h4>
+                <p>Real-time grafik va statistika</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
